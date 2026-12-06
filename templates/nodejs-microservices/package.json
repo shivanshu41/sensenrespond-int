@@ -1,0 +1,29 @@
+{
+  "name": "nodejs-microservices-template",
+  "version": "1.0.0",
+  "description": "Sample Node.js Backend Service with Standalone Microservices",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "api-gateway",
+    "services/*"
+  ],
+  "scripts": {
+    "start": "node index.js",
+    "start:gateway": "node api-gateway/index.js",
+    "start:auth": "node services/auth-service/index.js",
+    "start:user": "node services/user-service/index.js",
+    "start:all": "concurrently \"npm run start:gateway\" \"npm run start:auth\" \"npm run start:user\"",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
